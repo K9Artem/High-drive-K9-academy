@@ -13,8 +13,111 @@
 <body>
 <header><div class="wrap"><div class="eyebrow">WORK • CONTROL • RELATIONSHIP</div><h1>HIGH DRIVE<br>K9 ACADEMY</h1><p>Build a capable, confident dog. Teach your dog when to work — and when to relax.</p><div class="stats"><div class="stat"><strong id="percent">0%</strong><span>PROGRAMME</span></div><div class="stat"><strong id="completed">0</strong><span>LESSONS DONE</span></div><div class="stat"><strong>8</strong><span>WEEKS</span></div></div><div class="progress"><i id="topbar"></i></div></div></header>
 <main class="wrap">
-<nav><button class="active" data-tab="home">Dashboard</button><button data-tab="programme">Programme</button><button data-tab="skills">Skills library</button><button data-tab="log">Training log</button><button data-tab="safety">Safety</button></nav>
+<nav><button class="active" data-tab="home">Dashboard</button><button data-tab="assessment">Dog assessment</button><button data-tab="programme">Programme</button><button data-tab="skills">Skills library</button><button data-tab="log">Training log</button><button data-tab="safety">Safety</button></nav>
 <section id="home" class="page"><h2>Mission control</h2><div class="card"><div class="row"><b>Your training progress</b><b id="homepercent">0%</b></div><div class="bar" style="margin-top:12px"><i id="homebar"></i></div><p class="muted small">Progress is saved in this browser on this device.</p></div><div class="grid"><div class="card">🎯 <b>Obedience</b><p class="muted small">Reliable everyday commands.</p></div><div class="card">🧠 <b>Impulse control</b><p class="muted small">Pause, think and make good choices.</p></div><div class="card">👃 <b>Scent work</b><p class="muted small">Use the nose and brain.</p></div><div class="card">🛏️ <b>Off switch</b><p class="muted small">Learn to settle and rest.</p></div></div><div class="card"><h3>Today's example session</h3><ol><li>Warm up: 2 minutes of name response and engagement.</li><li>Main skill: 3–5 minutes practising one current lesson.</li><li>Brain work: 3 minutes of easy scent searching.</li><li>Cool down: water, calm sniffing and rest.</li></ol><p class="muted small">Adapt to your dog's age, health and confidence. Puppies need especially short sessions and plenty of sleep.</p><button class="primary" onclick="showTab('programme')">Open programme →</button></div></section>
+
+<section id="assessment" class="page hidden">
+<h2>K9 Dog Assessment</h2>
+<p class="muted">Understand your dog before choosing a training programme.</p>
+
+<div class="card">
+<h3>01 · Dog profile</h3>
+<label>Dog's name
+<input id="aName" placeholder="Enter dog's name">
+</label>
+<label>Breed
+<input id="aBreed" placeholder="e.g. Belgian Malinois">
+</label>
+<label>Age
+<select id="aAge">
+<option value="puppy">Puppy (under 6 months)</option>
+<option value="young">Young dog (6–18 months)</option>
+<option value="adult">Adult (18 months–7 years)</option>
+<option value="senior">Senior (7+ years)</option>
+</select>
+</label>
+</div>
+
+<div class="card">
+<h3>02 · Energy and motivation</h3>
+<label>How would you describe your dog's energy?
+<select id="aEnergy">
+<option value="low">Low</option>
+<option value="moderate">Moderate</option>
+<option value="high">High</option>
+<option value="veryhigh">Very high</option>
+<option value="unknown">Not sure yet</option>
+</select>
+</label>
+<label>What motivates your dog most?
+<select id="aReward">
+<option value="food">Food</option>
+<option value="toy">Toys and play</option>
+<option value="both">Food and toys</option>
+<option value="unknown">Still discovering</option>
+</select>
+</label>
+</div>
+
+<div class="card">
+<h3>03 · Current training abilities</h3>
+<label>How much obedience experience does your dog have?
+<select id="aExperience">
+<option value="none">Almost none</option>
+<option value="basic">Basic commands</option>
+<option value="intermediate">Several reliable commands</option>
+<option value="advanced">Advanced obedience foundations</option>
+</select>
+</label>
+<label>How reliable is your dog's recall?
+<select id="aRecall">
+<option value="none">Does not know recall yet</option>
+<option value="indoors">Reliable indoors</option>
+<option value="quiet">Reliable in quiet outdoor areas</option>
+<option value="distracted">Responds around some distractions</option>
+</select>
+</label>
+<label>Can your dog settle and relax?
+<select id="aSettle">
+<option value="difficult">Struggles to settle</option>
+<option value="sometimes">Sometimes settles</option>
+<option value="easy">Settles comfortably</option>
+<option value="unknown">Not sure yet</option>
+</select>
+</label>
+</div>
+
+<div class="card">
+<h3>04 · Confidence and environment</h3>
+<label>How does your dog respond to new environments?
+<select id="aConfidence">
+<option value="nervous">Often nervous or overwhelmed</option>
+<option value="careful">Careful but gradually adjusts</option>
+<option value="confident">Generally confident</option>
+<option value="unknown">Not sure yet</option>
+</select>
+</label>
+<label>How does your dog respond to everyday distractions?
+<select id="aDistractions">
+<option value="struggles">Struggles to focus</option>
+<option value="some">Can focus with some help</option>
+<option value="good">Can focus around mild distractions</option>
+<option value="unknown">Not sure yet</option>
+</select>
+</label>
+</div>
+
+<div class="card">
+<button class="primary" id="runAssessment">Analyse my dog →</button>
+<button class="secondary" id="resetAssessment">Reset assessment</button>
+</div>
+
+<div id="assessmentResult" class="card hidden">
+<h3>Your K9 assessment report</h3>
+<div id="assessmentContent"></div>
+</div>
+</section>
+
 <section id="programme" class="page hidden"><h2>The 8-week programme</h2><p class="muted">Move forward when your dog is comfortable and consistent — not simply because a week has passed.</p><div id="weeks"></div><div class="card" id="detail"><b>Choose a lesson</b><p class="muted small">Select a lesson to see its steps and success target.</p></div></section>
 <section id="skills" class="page hidden"><h2>Skills library</h2><div id="skillitems"></div></section>
 <section id="log" class="page hidden"><h2>Training logbook</h2><div class="card"><label>Dog's name<input id="dogname" placeholder="e.g. Ori"></label><label>Date<input id="date" type="date"></label><label>Skill practised<input id="skill" placeholder="e.g. Recall on a long line"></label><label>How did it go?<select id="result"><option>Great — dog was comfortable</option><option>Good — needed some help</option><option>Too difficult — make it easier</option><option>Stopped — dog was stressed or tired</option></select></label><label>Notes<textarea id="notes" placeholder="Distractions, rewards, distance, what to practise next..."></textarea></label><button class="primary" id="save">Save training entry</button></div><h3>Your entries</h3><div id="entries"></div><button class="secondary" id="clear">Clear all entries</button></section>
@@ -68,6 +171,133 @@ const skillData=[["Recall","Use a happy cue, reward generously and practise on a
 document.getElementById("skillitems").innerHTML=skillData.map(s=>`<details class="card"><summary>${s[0]}</summary><p class="muted">${s[1]}</p></details>`).join("");
 function escapeHTML(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function renderLogs(){document.getElementById("entries").innerHTML=logs.length?logs.slice().reverse().map(l=>`<div class="card"><div class="row"><b>${escapeHTML(l.skill)}</b><span class="tag">${escapeHTML(l.date)}</span></div><p class="small">${escapeHTML(l.result)}</p><p class="muted small">${escapeHTML(l.notes)}</p><p class="muted small">Dog: ${escapeHTML(l.name)}</p></div>`).join(""):'<p class="muted small">No entries yet.</p>'}
+
+function runDogAssessment(){
+  const get=id=>document.getElementById(id).value;
+  const selectedText=id=>{
+    const el=document.getElementById(id);
+    return el.options[el.selectedIndex].text;
+  };
+
+  const dog={
+    name:get("aName").trim() || "Unnamed dog",
+    breed:get("aBreed").trim() || "Not specified",
+    age:selectedText("aAge"),
+    energy:selectedText("aEnergy"),
+    reward:selectedText("aReward"),
+    experience:selectedText("aExperience"),
+    recall:selectedText("aRecall"),
+    settle:selectedText("aSettle"),
+    confidence:selectedText("aConfidence"),
+    distractions:selectedText("aDistractions")
+  };
+
+  const beginner=
+    get("aExperience")==="none" ||
+    get("aRecall")==="none" ||
+    get("aSettle")==="difficult" ||
+    get("aConfidence")==="nervous";
+
+  const readyForProgression=
+    get("aExperience")==="advanced" &&
+    get("aRecall")==="distracted" &&
+    get("aSettle")==="easy" &&
+    get("aConfidence")==="confident" &&
+    get("aDistractions")==="good";
+
+  let level="Foundation";
+  let reason="Build engagement, clear communication, everyday obedience and calm routines.";
+
+  if(readyForProgression){
+    level="Skill development";
+    reason="Your answers suggest established foundations. Work on generalisation, precision and gradually increasing distractions.";
+  }else if(!beginner){
+    level="Foundation development";
+    reason="Your dog has some useful foundations. Strengthen reliability, impulse control and settling before increasing difficulty.";
+  }
+
+  const focus=[];
+
+  if(get("aExperience")==="none" || get("aExperience")==="basic"){
+    focus.push("Name response, reward marker and basic obedience");
+  }
+
+  if(get("aRecall")==="none" || get("aRecall")==="indoors"){
+    focus.push("Recall foundations in safe, controlled environments");
+  }
+
+  if(get("aSettle")==="difficult" || get("aSettle")==="sometimes"){
+    focus.push("Mat relaxation and calm recovery routines");
+  }
+
+  if(get("aConfidence")==="nervous" || get("aConfidence")==="careful"){
+    focus.push("Confidence-building at a comfortable distance from new experiences");
+  }
+
+  if(get("aDistractions")==="struggles" || get("aDistractions")==="some"){
+    focus.push("Engagement and gradual distraction training");
+  }
+
+  if(get("aEnergy")==="high" || get("aEnergy")==="veryhigh"){
+    focus.push("Structured enrichment, sniffing and appropriate rest");
+  }
+
+  if(focus.length===0){
+    focus.push("Maintain foundations and gradually generalise existing skills");
+  }
+
+  const ageNote=get("aAge")==="puppy" || get("aAge")==="young"
+    ? "Keep training age-appropriate. Prioritise short sessions, sleep, confidence and safe movement. Avoid forced endurance exercise and repetitive high-impact work."
+    : get("aAge")==="senior"
+    ? "Adapt exercise and training to comfort, mobility and veterinary advice."
+    : "Adjust session length and physical activity to your dog's health and recovery.";
+
+  const rewardNote=get("aReward")==="unknown"
+    ? "Experiment with safe food rewards, toys and praise to discover what your dog enjoys."
+    : "Use the dog's preferred safe rewards while also teaching calm behaviour and independent recovery.";
+
+  const result=document.getElementById("assessmentResult");
+  const content=document.getElementById("assessmentContent");
+
+  content.innerHTML=`
+    <p><b>Dog:</b> ${escapeHTML(dog.name)}</p>
+    <p><b>Breed:</b> ${escapeHTML(dog.breed)}</p>
+    <p><b>Age:</b> ${escapeHTML(dog.age)}</p>
+    <h4>Recommended starting level</h4>
+    <h3>${level}</h3>
+    <p>${reason}</p>
+    <h4>Training priorities</h4>
+    <ul>${focus.map(item=>`<li>${item}</li>`).join("")}</ul>
+    <h4>Reward strategy</h4>
+    <p>${rewardNote}</p>
+    <h4>Age considerations</h4>
+    <p>${ageNote}</p>
+    <h4>Important next step</h4>
+    <p>Practise at an easy level first. Increase only one difficulty at a time. This assessment is a starting guide, not a temperament or behaviour diagnosis.</p>
+    <p class="muted small">Your assessment is saved in this browser on this device.</p>
+  `;
+
+  result.classList.remove("hidden");
+  localStorage.setItem("k9assessment",JSON.stringify(dog));
+  result.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+document.getElementById("runAssessment").onclick=runDogAssessment;
+
+document.getElementById("resetAssessment").onclick=()=>{
+  ["aName","aBreed"].forEach(id=>{
+    document.getElementById(id).value="";
+  });
+
+  ["aAge","aEnergy","aReward","aExperience","aRecall",
+   "aSettle","aConfidence","aDistractions"].forEach(id=>{
+    document.getElementById(id).selectedIndex=0;
+  });
+
+  document.getElementById("assessmentResult").classList.add("hidden");
+  localStorage.removeItem("k9assessment");
+};
+
 document.getElementById("date").value=new Date().toISOString().slice(0,10);
 document.getElementById("save").onclick=()=>{let skill=document.getElementById("skill").value.trim();if(!skill){alert("Please enter the skill practised.");return}logs.push({name:document.getElementById("dogname").value,date:document.getElementById("date").value,skill,result:document.getElementById("result").value,notes:document.getElementById("notes").value});localStorage.setItem("k9logs",JSON.stringify(logs));document.getElementById("skill").value="";document.getElementById("notes").value="";renderLogs()};
 document.getElementById("clear").onclick=()=>{if(confirm("Delete all training log entries?")){logs=[];localStorage.setItem("k9logs","[]");renderLogs()}};
