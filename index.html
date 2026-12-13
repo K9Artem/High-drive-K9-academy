@@ -303,5 +303,5 @@ document.getElementById("save").onclick=()=>{let skill=document.getElementById("
 document.getElementById("clear").onclick=()=>{if(confirm("Delete all training log entries?")){logs=[];localStorage.setItem("k9logs","[]");renderLogs()}};
 renderWeeks();renderDetail();update();renderLogs();
 </script>
-</body>
+<script> document.querySelector('[data-tab="programme"]').addEventListener("click", function () {   window.scrollTo({ top: 0, behavior: "smooth" }); }); </script> </body>
 </html>
